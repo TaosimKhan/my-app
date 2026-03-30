@@ -1,0 +1,4 @@
+export const StorageName = {
+    MY_MOVIES_LIST: 'MY_MOVIES_LIST',
+    USER_CREDENTIALS: "USER_CREDENTIALS"
+};

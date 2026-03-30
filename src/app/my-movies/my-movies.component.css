@@ -1,0 +1,23 @@
+.card-message {
+    height: 2rem;
+
+    .message-class {
+        font-size: xx-large;
+        color: white;
+        background: #ed2548;
+        border-radius: 0.5rem;
+    }
+}
+
+.btn-pink {
+    background-color: #ed2548;
+    color: #ffffff;
+}
+
+.required {
+    color: red;
+}
+
+.body-height {
+    height: calc(100vh - 32.7rem) !important;
+}

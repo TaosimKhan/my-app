@@ -1,0 +1,129 @@
+<div class="d-flex align-items-center justify-content-center h-100">
+    @if (!showMoviesList) {
+    <form class="card col-3 d-flex flex-column gap-4 shadow-lg p-5">
+        <div class="card-message w-100 d-flex align-items-center justify-content-center">
+            <p class="mb-0 px-2 message-class">Welcome</p>
+        </div>
+        <div class="d-flex align-item-center w-100 justify-content-center">
+            <button (click)="navigateToMoviesList()" type="button" class="btn btn-primary">My Movies</button>
+        </div>
+    </form>
+    }
+    @if (showMoviesList) {
+    <div class="h-100 col d-flex align-items-center justify-content-center">
+        <div class="card col-10 h-100 d-flex flex-column gap-4 shadow-lg p-3">
+            <div class="d-flex flex-column h-100 gap-4">
+                <form #AddEditForm="ngForm" class="h-100 border rounded w-100" ngValidate>
+                    <div class="w-100 d-flex align-items-center justify-content-end">
+                         <button (click)="logOut()" type="button" class="btn py-1 me-1 btn-pink mt-1">LogOut</button>
+                    </div>
+                    <div class="d-flex align-items-center border-bottom col justify-content-center">
+                        <div class="col-4 mb-3">
+                            <div class="p-2 col">
+                                <label for="moviesId">Movies ID</label><span class="required">*</span>
+                                <input [required]="true" name="moviesId" id="moviesId" (ngModelChange)="myMoviesModel.moviesId = $event"
+                                    [(ngModel)]="myMoviesModel.moviesId" type="text" class="form-control" id="moviesId"
+                                    aria-describedby="moviesIdHelp" placeholder="Enter movies id">
+                            </div>
+                            <div class="p-2 col">
+                                <label for="title">Title</label><span class="required">*</span>
+                                <input [required]="true" name="title" id="title" (ngModelChange)="myMoviesModel.title = $event"
+                                    [(ngModel)]="myMoviesModel.title" type="text" class="form-control" id="title"
+                                    aria-describedby="titleHelp" placeholder="Enter movie title">
+                            </div>
+                            <div class="p-2 col">
+                                <label for="director">Director</label><span class="required">*</span>
+                                <input [required]="true" name="director" id="director" (ngModelChange)="myMoviesModel.director = $event"
+                                    [(ngModel)]="myMoviesModel.director" type="text" class="form-control" id="director"
+                                    aria-describedby="directorHelp" placeholder="Enter director name">
+                            </div>
+                            <div class="p-2 d-flex gap-3 col">
+                                <div class="col">
+                                    <label for="releaseDate">Release Date</label><span class="required">*</span>
+                                    <input [required]="true" name="releaseDate" id="releaseDate"
+                                        (ngModelChange)="myMoviesModel.releaseDate = $event"
+                                        [(ngModel)]="myMoviesModel.releaseDate" type="date" class="form-control"
+                                        id="releaseDate" aria-describedby="releaseDateHelp"
+                                        placeholder="Enter release date">
+                                </div>
+                                <div class="col">
+                                    <label for="rating">Rating</label>
+                                    <input name="rating" id="rating" (ngModelChange)="myMoviesModel.rating = $event"
+                                        [(ngModel)]="myMoviesModel.rating" type="text" class="form-control" id="rating"
+                                        aria-describedby="ratingHelp" placeholder="Enter rating">
+                                </div>
+                            </div>
+                            <div class="p-2 col">
+                                <label for="status">Status</label>
+                                <select id="status" name="status" [(ngModel)]="myMoviesModel.status" class="form-select">
+                                    @for (status of moviesStatus; track $index) {
+                                    <option [value]="status.id">
+                                        {{ status.name }}
+                                    </option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="w-100 d-flex align-items-center gap-3 justify-content-end">
+                                <div>
+                                    <button (click)="clearForm()" type="button" class="btn btn-pink">Clear</button>
+                                </div>
+                                <div>
+                                    <button (click)="addMoviesInList()" type="button" class="btn btn-primary">Save</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="body-height overflow-auto d-flex flex-column">
+                        <div class="w-50 ps-2 pt-2 d-flex justify-content-start align-items-center">
+                           <input name="seartchTerm" id="seartchTerm" (ngModelChange)="filterData($event)" [(ngModel)]="seartchTerm" type="text" class="form-control" id="seartchTerm" aria-describedby="titleHelp" placeholder="Search Movie Title">
+                        </div>
+                        <table class="table mb-2 table-sm">
+                            <thead>
+                                <tr>
+                                    <th scope="col">#</th>
+                                    <th scope="col">Movies ID</th>
+                                    <th scope="col">Title</th>
+                                    <th scope="col">Director</th>
+                                    <th scope="col">Release Date</th>
+                                    <th scope="col">Rating</th>
+                                    <th scope="col">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody class=" position-relative">
+                                @for (movie of myMoviesList; track $index) {
+                                    <tr>
+                                        <th scope="row">{{ $index + 1 }}</th>
+                                        <td>{{ movie.moviesId }}</td>
+                                        <td>{{ movie.title }}</td>
+                                        <td>{{ movie.director }}</td>
+                                        <td>{{ movie.releaseDate }}</td>
+                                        <td>{{ movie.rating }}</td>
+                                        <td class="d-flex gap-2">
+                                            <button (click)="editMovie(movie)" class="btn btn-sm btn-outline-primary">Edit</button>
+                                            <button (click)="deleteMovie(movie)" class="btn btn-sm btn-outline-danger">Delete</button>
+                                        </td>
+                                    </tr>
+                                }
+                                @if (myMoviesList?.length === 0) {
+                                <div class="text-center d-flex align-items-center justify-content-center h-100 w-100 position-absolute mt-3">No movies found. Please add some movies.</div>
+                                }
+                            </tbody>
+                        </table>
+                        @if (myMoviesList?.length) {
+                        <div class="w-25 ms-2">
+                            <select id="pagination" name="pagination" (ngModelChange)="onPageChange($event)" [(ngModel)]="pageSize" class="form-select">
+                            @for (page of paginationOption; track $index) {
+                            <option [value]="page.id" [selected]="page.id == pageSize">
+                                {{ page.name }}
+                            </option>
+                            }
+                        </select>
+                        </div>
+                        }
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    }
+</div>
